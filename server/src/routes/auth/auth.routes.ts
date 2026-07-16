@@ -28,7 +28,7 @@ authRouter.post(
 
     const fullName = [clerkUser.firstName, clerkUser.lastName]
       .filter(Boolean)
-      .join(" ").trim;
+      .join(" ").trim();
 
     const name = fullName || clerkUser.username;
 
@@ -55,7 +55,7 @@ authRouter.post(
           ? "admin"
           : existingUser?.role || "User";
 
-    const newlyCreatedDbUser = await User.findByIdAndUpdate(
+    const newlyCreatedDbUser = await User.findOneAndUpdate(
       {
         clerkUserId: userId,
       },
