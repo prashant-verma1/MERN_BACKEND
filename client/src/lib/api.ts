@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig } from "axios";
+import axios, { type AxiosRequestConfig , AxiosHeaders} from "axios";
 import { env } from "./env";
 import type { ApiEnvelope } from "./types";
 
@@ -23,7 +23,7 @@ api.interceptors.request.use(async (config) => {
   const token = await tokenGetter(); //call this function to get latest token //
 
   if (token) {
-    config.headers = config.headers || {};
+    config.headers = config.headers || new AxiosHeaders();
 //     config = {
 //     url: "/users",
 //     method: "GET",
